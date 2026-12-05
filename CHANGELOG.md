@@ -4,6 +4,14 @@ All notable changes to the Server Documentation plugin will be documented in thi
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Updates**: `update_url` now points at the Pelican plugin Hub (`https://pelican.dev/plugins/server-documentation/update.json`) instead of this repo's raw `update.json`, as Pelican asked plugin authors to do ahead of retiring `hub.pelican.dev`.
+
+---
+
 ## [1.2.0]
 
 ### Requires Pelican v1.0.0-beta34+

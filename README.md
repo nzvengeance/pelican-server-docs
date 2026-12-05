@@ -43,7 +43,7 @@ Your documents stay in the database during every update path below — nothing n
 
 ### Method 1: Update button (Recommended)
 
-The plugin publishes an `update_url`, so Pelican checks for new releases on its own.
+The plugin's `update_url` points at the [Pelican plugin Hub](https://pelican.dev/plugins), so Pelican checks for new releases on its own.
 
 1. Go to **Admin → Plugins**
 2. When a newer version is available, click **Update** next to Server Documentation

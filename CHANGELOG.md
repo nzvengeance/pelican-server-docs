@@ -4,11 +4,19 @@ All notable changes to the Server Documentation plugin will be documented in thi
 
 ---
 
-## [Unreleased]
+## [1.2.1]
+
+The Pelican Hub rejects plugin versions that write files or run processes. This release removes the plugin's last file writes so it can be published there.
 
 ### Changed
 
 - **Updates**: `update_url` now points at the Pelican plugin Hub (`https://pelican.dev/plugins/server-documentation/update.json`) instead of this repo's raw `update.json`, as Pelican asked plugin authors to do ahead of retiring `hub.pelican.dev`.
+- **Assets**: the document stylesheet and the offline highlight.js fallback are served from the plugin folder through `/server-documentation/assets/{file}`. Earlier versions copied them into `public/plugins/server-documentation/` on every boot. That folder is no longer used and can be deleted, along with any init container that filled it.
+
+### Removed
+
+- `scripts/pre-upgrade-patch.php`, the v1.0.x → v1.1.x helper, because it rewrites files. v1.0.x users should use Export/Import; the script is still in the v1.2.0 source.
+- The `server-documentation-assets` publish tag for `php artisan vendor:publish`. There is nothing to publish any more.
 
 ---
 

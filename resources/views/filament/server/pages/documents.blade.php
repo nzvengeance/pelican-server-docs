@@ -1,14 +1,15 @@
 <x-filament-panels::page>
+    @use('Starter\ServerDocumentation\Http\Controllers\AssetController')
     @php
         $documents = $this->getDocuments();
     @endphp
 
     @once
         @push('styles')
-            <link rel="stylesheet" href="{{ asset('plugins/server-documentation/css/document-content.css') }}?v={{ filemtime(public_path('plugins/server-documentation/css/document-content.css')) ?: time() }}">
+            <link rel="stylesheet" href="{{ AssetController::url('document-content.css') }}">
             {{-- Highlight.js CSS: CDN primary, local fallback --}}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
-                  onerror="this.onerror=null;this.href='{{ asset('plugins/server-documentation/js/highlight-github-dark.min.css') }}'">
+                  onerror="this.onerror=null;this.href='{{ AssetController::url('highlight-github-dark.min.css') }}'">
         @endpush
         @push('scripts')
             {{-- Highlight.js: CDN primary, local fallback for airgapped environments --}}
@@ -18,7 +19,7 @@
                 // Fallback loader for airgapped environments
                 function loadLocalHighlightJs() {
                     var script = document.createElement('script');
-                    script.src = '{{ asset('plugins/server-documentation/js/highlight.min.js') }}';
+                    script.src = '{{ AssetController::url('highlight.min.js') }}';
                     script.onload = highlightCodeBlocks;
                     document.head.appendChild(script);
                 }

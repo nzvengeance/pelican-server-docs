@@ -124,45 +124,14 @@ Simply uninstall the old version and install the new one. All document data will
 ## Screenshots
 
 ### Admin Panel - Document List
-![Admin Documents List](docs/images/admin-documents-list.png)
+![Admin Documents List](https://raw.githubusercontent.com/nzvengeance/pelican-server-docs/main/docs/images/admin-documents-list.png)
 *Full document management with type badges, role indicators, and global status*
 
-### Admin Panel - Editor Type Selection
-![Editor Selection](docs/images/admin-document-creation-menu.png)
-*Choose between Rich Text, Markdown, or Raw HTML when creating documents*
-
-### Admin Panel - Rich Text Editor
-![Rich Text Editor](docs/images/admin-create-richtext.png)
-*WYSIWYG editor with formatting toolbar and visibility controls*
-
-### Admin Panel - Markdown Editor
-![Markdown Editor](docs/images/admin-create-markdown.png)
-*Markdown editor with live preview showing rendered content*
-
-### Admin Panel - Raw HTML Editor
-![Raw HTML Editor](docs/images/admin-create-html.png)
-*Raw HTML editor with syntax-highlighted preview*
-
-### Server Panel - Document View
-![Server View](docs/images/server-view-richtext.png)
-*Users see formatted documents based on their role permissions*
-
-### Server Panel - Code Examples
-![Code Highlighting](docs/images/server-view-html.png)
-*Syntax highlighting for code blocks in multiple languages*
-
-### Import/Export
-![Import Markdown](docs/images/import-markdown.png)
-*Import Markdown files with optional YAML frontmatter*
-
-![Import Backup](docs/images/import-document-backup.png)
-*Restore documents from JSON backup*
-
 ### Version History
-![Version History](docs/images/version-history.png)
+![Version History](https://raw.githubusercontent.com/nzvengeance/pelican-server-docs/main/docs/images/version-history.png)
 *Version table with change summaries showing character diff*
 
-![Version Preview](docs/images/version-history-preview.png)
+![Version Preview](https://raw.githubusercontent.com/nzvengeance/pelican-server-docs/main/docs/images/version-history-preview.png)
 *Preview modal showing full content of a previous version*
 
 ---
@@ -485,7 +454,7 @@ If you find this plugin helpful, consider supporting my work:
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](https://github.com/nzvengeance/pelican-server-docs/blob/main/LICENSE) for details.
 
 ## Credits
 

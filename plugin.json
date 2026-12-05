@@ -2,7 +2,7 @@
     "id": "server-documentation",
     "name": "Server Documentation",
     "author": "Gavin",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "description": "Attach markdown documentation to servers with versioning and role-based access",
     "category": "plugin",
     "url": "https://github.com/nzvengeance/pelican-server-docs",

@@ -42,12 +42,9 @@ class ServerDocumentationServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->publishes([
-            __DIR__ . '/../../resources/css' => public_path('plugins/server-documentation/css'),
-            __DIR__ . '/../../resources/js' => public_path('plugins/server-documentation/js'),
-        ], 'server-documentation-assets');
-
-        $this->autoPublishAssets();
+        // CSS and the highlight.js fallback are served from the plugin folder by
+        // AssetController, so nothing is written into public/.
+        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
 
         Server::resolveRelationUsing('documents', function (Server $server) {
             return $server->belongsToMany(
@@ -57,36 +54,5 @@ class ServerDocumentationServiceProvider extends ServiceProvider
                 'document_id'
             )->withPivot('sort_order')->withTimestamps()->orderByPivot('sort_order');
         });
-    }
-
-    /**
-     * Copy CSS and JS assets into the public directory, refreshing them when the
-     * bundled source is newer than the published copy.
-     */
-    protected function autoPublishAssets(): void
-    {
-        $assets = [
-            'css/document-content.css',
-            'js/highlight.min.js',
-            'js/highlight-github-dark.min.css',
-        ];
-
-        foreach ($assets as $asset) {
-            $sourcePath = __DIR__ . '/../../resources/' . $asset;
-            $publicPath = public_path('plugins/server-documentation/' . $asset);
-
-            if (! file_exists($sourcePath)) {
-                continue;
-            }
-
-            $publicDir = dirname($publicPath);
-            if (! is_dir($publicDir)) {
-                mkdir($publicDir, 0755, true);
-            }
-
-            if (! file_exists($publicPath) || filemtime($sourcePath) > filemtime($publicPath)) {
-                copy($sourcePath, $publicPath);
-            }
-        }
     }
 }

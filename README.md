@@ -31,7 +31,7 @@ git clone https://github.com/nzvengeance/pelican-server-docs.git /var/www/html/p
 php artisan p:plugin:install server-documentation
 ```
 
-CSS/JS assets are copied into `public/plugins/server-documentation/` automatically when the panel boots. `php artisan vendor:publish --tag=server-documentation-assets` still works if you prefer to publish them explicitly.
+The plugin serves its CSS and the offline highlight.js fallback from its own folder through the `/server-documentation/assets/{file}` route, so nothing is copied into `public/`.
 
 > **Note**: This plugin has no external composer dependencies - it uses Pelican's bundled packages only.
 
@@ -95,26 +95,7 @@ All documents, versions, roles, and settings are restored!
 
 ### Method 2: Pre-Upgrade Patch (Advanced)
 
-**For users who prefer to keep data in database** during upgrade:
-
-```bash
-# 1. SSH into your server
-cd /var/www/pelican
-
-# 2. Run the pre-upgrade patch (prevents data loss on uninstall)
-php plugins/server-documentation/scripts/pre-upgrade-patch.php
-
-# 3. Uninstall via Admin Panel → Plugins → Uninstall
-#    (Documents preserved in database due to patch)
-
-# 4. Upload and install the new version
-#    (Migrations detect existing tables and update schema)
-
-# 5. Clear caches
-php artisan optimize:clear
-```
-
-**What the patch does**: Modifies migration `down()` methods to be no-ops, preventing table drops during uninstall.
+Versions up to 1.2.0 shipped `scripts/pre-upgrade-patch.php`, which makes the v1.0.x migrations' `down()` methods no-ops so uninstalling keeps your tables. It was removed in 1.2.1 because the Pelican Hub does not accept plugins that write files. If you need it, run the copy from the [v1.2.0 source](https://github.com/nzvengeance/pelican-server-docs/blob/v1.2.0/server-documentation/scripts/pre-upgrade-patch.php) before uninstalling v1.0.x.
 
 ### If you DON'T need to keep existing documents:
 
@@ -405,12 +386,7 @@ This plugin has been tested with the official Pelican Docker image in Kubernetes
 
 1. **Plugin Directory**: The official `compose.yml` mounts the `pelican-data` volume at `/var/www/html/plugins`. In Kubernetes, keep plugins on a persistent volume (this guide uses `/pelican-data/plugins/`)
 
-2. **CSS Assets**: The plugin copies its assets into `public/plugins/server-documentation/` on boot. If `public/` is not writable at runtime, publish them on container startup instead:
-   ```bash
-   mkdir -p /var/www/html/public/plugins/server-documentation/css/
-   cp /pelican-data/plugins/server-documentation/resources/css/* \
-      /var/www/html/public/plugins/server-documentation/css/
-   ```
+2. **Assets**: CSS and JS are served from the plugin folder, so `public/` can stay read-only and no init container is needed. Earlier versions copied them into `public/plugins/server-documentation/`. If you added an init container or volume for that, you can remove it.
 
 3. **Install**: Migrations are only registered for installed plugins, so use the plugin command rather than `artisan migrate`:
    ```bash
@@ -421,25 +397,6 @@ This plugin has been tested with the official Pelican Docker image in Kubernetes
    ```bash
    php artisan optimize:clear
    ```
-
-**Example Kubernetes init container** (use the panel tag you run — `latest` is what the official `compose.yml` uses):
-```yaml
-initContainers:
-  - name: setup-plugins
-    image: ghcr.io/pelican/panel:latest
-    command:
-      - /bin/sh
-      - -c
-      - |
-        mkdir -p /var/www/html/public/plugins/server-documentation/css/
-        cp -r /pelican-data/plugins/server-documentation/resources/css/* \
-              /var/www/html/public/plugins/server-documentation/css/ 2>/dev/null || true
-    volumeMounts:
-      - name: data
-        mountPath: /pelican-data
-      - name: public-assets
-        mountPath: /var/www/html/public/plugins
-```
 
 ---
 
@@ -456,10 +413,11 @@ server-documentation/
 ├── lang/en/strings.php        # Translations (i18n ready)
 ├── resources/
 │   ├── css/                   # Document content styling
+│   ├── js/                    # highlight.js offline fallback
 │   └── views/filament/        # Blade templates
-├── scripts/
-│   └── pre-upgrade-patch.php  # v1.0.x → v1.1.x upgrade helper
+├── routes/web.php             # Asset route
 └── src/
+    ├── Http/Controllers/      # AssetController (serves resources/css and resources/js)
     ├── Models/                # Document, DocumentVersion
     ├── Policies/              # DocumentPolicy, DocumentVersionPolicy
     ├── Providers/             # Service provider
